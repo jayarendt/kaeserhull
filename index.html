@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaeser Hull, LLP | Workers' Compensation Defense | Sacramento, CA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #162234;
+    --navy-light: #1e3050;
+    --gold: #b8922a;
+    --gold-light: #d4a94a;
+    --gold-pale: #f0e0b0;
+    --slate: #8fa3b8;
+    --offwhite: #f5f1ea;
+    --white: #ffffff;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--navy);
+    color: var(--offwhite);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(13,27,42,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(184,146,42,0.18);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 1rem; text-decoration: none;
+  }
+  .nav-monogram {
+    width: 44px; height: 44px;
+    border: 1.5px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 1.1rem; font-weight: 700;
+    color: var(--gold); letter-spacing: 0.05em;
+  }
+  .nav-name {
+    font-family: var(--serif); font-size: 1.05rem; font-weight: 600;
+    color: var(--offwhite); letter-spacing: 0.04em; line-height: 1.2;
+  }
+  .nav-name span { display: block; font-size: 0.62rem; font-family: var(--sans); font-weight: 300; letter-spacing: 0.18em; color: var(--slate); text-transform: uppercase; margin-top: 2px; }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a { color: var(--slate); text-decoration: none; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 0.55rem 1.4rem;
+    font-family: var(--sans); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    cursor: pointer; text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--navy); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr; align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(105deg, rgba(13,27,42,0.97) 40%, rgba(13,27,42,0.5) 100%),
+      url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1600&q=80') center/cover no-repeat;
+    /* Fallback Sacramento-esque: a courthouse or city */
+  }
+  .hero-bg-overlay {
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8922a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 10rem 4rem 6rem;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-eyebrow {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+  h1 {
+    font-family: var(--serif); font-size: clamp(2.8rem, 5vw, 4.4rem);
+    font-weight: 700; line-height: 1.08; color: var(--white);
+    margin-bottom: 1.6rem;
+  }
+  h1 em { font-style: italic; color: var(--gold-light); }
+  .hero-sub {
+    font-size: 0.95rem; font-weight: 300; line-height: 1.75;
+    color: var(--slate); max-width: 480px; margin-bottom: 2.8rem;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.9rem 2.2rem; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+    border: none; cursor: pointer;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--offwhite); border: 1px solid rgba(245,241,234,0.3);
+    padding: 0.9rem 2.2rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold-light); color: var(--gold-light); }
+
+  .hero-stats {
+    position: relative; z-index: 2;
+    padding: 10rem 4rem 6rem 2rem;
+    display: flex; flex-direction: column; justify-content: center; gap: 2.5rem;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .stat-card {
+    border-left: 2px solid var(--gold);
+    padding: 1.2rem 1.8rem;
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(4px);
+  }
+  .stat-number { font-family: var(--serif); font-size: 2.8rem; font-weight: 700; color: var(--gold-light); line-height: 1; }
+  .stat-label { font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); margin-top: 0.4rem; }
+
+  .scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--slate);
+    animation: bob 2s ease-in-out infinite;
+  }
+  .scroll-hint::after {
+    content: ''; width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  /* ── DIVIDER ── */
+  .gold-rule {
+    display: flex; align-items: center; gap: 1.2rem;
+    margin-bottom: 1.2rem;
+  }
+  .gold-rule::before, .gold-rule::after { content: ''; flex: 1; height: 1px; background: rgba(184,146,42,0.25); }
+  .gold-rule-icon { color: var(--gold); font-size: 0.8rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+
+  .section-eyebrow {
+    font-size: 0.65rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem;
+  }
+  h2 {
+    font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; line-height: 1.15; color: var(--white); margin-bottom: 1.4rem;
+  }
+  h2 em { font-style: italic; color: var(--gold-light); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy-mid); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .about-left p {
+    font-size: 0.93rem; font-weight: 300; line-height: 1.85; color: var(--slate);
+    margin-bottom: 1.2rem;
+  }
+  .about-left p strong { color: var(--offwhite); font-weight: 500; }
+  .cert-badge {
+    display: flex; align-items: flex-start; gap: 1rem;
+    background: rgba(184,146,42,0.08); border: 1px solid rgba(184,146,42,0.2);
+    padding: 1.4rem; margin-top: 2rem;
+  }
+  .cert-icon { font-size: 1.6rem; flex-shrink: 0; margin-top: 0.1rem; }
+  .cert-text { font-size: 0.82rem; line-height: 1.6; color: var(--slate); }
+  .cert-text strong { color: var(--gold-light); display: block; margin-bottom: 0.2rem; font-size: 0.85rem; }
+
+  .pillars { display: flex; flex-direction: column; gap: 1.4rem; }
+  .pillar {
+    padding: 1.6rem 1.8rem;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(255,255,255,0.02);
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+  }
+  .pillar:hover { border-color: rgba(184,146,42,0.35); background: rgba(184,146,42,0.04); }
+  .pillar-num {
+    font-family: var(--serif); font-size: 2.4rem; font-weight: 700;
+    color: rgba(184,146,42,0.15); position: absolute; top: 0.8rem; right: 1.2rem; line-height: 1;
+  }
+  .pillar h3 { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .pillar p { font-size: 0.82rem; font-weight: 300; line-height: 1.7; color: var(--slate); }
+
+  /* ── PRACTICE AREAS ── */
+  #practice { background: var(--navy); }
+  .practice-inner { max-width: 1200px; margin: 0 auto; }
+  .practice-header { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: end; margin-bottom: 4rem; }
+  .practice-intro { font-size: 0.9rem; font-weight: 300; line-height: 1.85; color: var(--slate); }
+  .practice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: rgba(255,255,255,0.06); }
+  .practice-item {
+    background: var(--navy); padding: 2.2rem;
+    transition: background 0.3s;
+  }
+  .practice-item:hover { background: var(--navy-light); }
+  .practice-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .practice-item h3 { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+  .practice-item p { font-size: 0.8rem; font-weight: 300; line-height: 1.7; color: var(--slate); }
+
+  /* ── SERVICE AREAS ── */
+  #service-areas { background: var(--navy-mid); }
+  .sa-inner { max-width: 1200px; margin: 0 auto; }
+  .sa-grid { display: grid; grid-template-columns: 1fr 1.8fr; gap: 5rem; align-items: start; }
+  .sa-locations { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; margin-top: 2rem; }
+  .sa-location {
+    display: flex; align-items: center; gap: 0.7rem;
+    padding: 0.8rem 1rem; border: 1px solid rgba(184,146,42,0.15);
+    font-size: 0.8rem; font-weight: 400; color: var(--offwhite);
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .sa-location:hover { border-color: var(--gold); background: rgba(184,146,42,0.06); }
+  .sa-dot { width: 6px; height: 6px; background: var(--gold); flex-shrink: 0; }
+  .sa-right p { font-size: 0.9rem; font-weight: 300; line-height: 1.85; color: var(--slate); margin-bottom: 1.2rem; }
+  .clients-title { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--gold-light); margin: 2rem 0 1rem; }
+  .client-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .client-tag {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    padding: 0.45rem 1rem; font-size: 0.75rem; font-weight: 400; color: var(--slate);
+  }
+
+  /* ── ATTORNEYS ── */
+  #attorneys { background: var(--navy); }
+  .attorneys-inner { max-width: 1200px; margin: 0 auto; }
+  .attorneys-header { margin-bottom: 3.5rem; }
+  .attorneys-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .attorney-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 2.8rem;
+    background: rgba(255,255,255,0.02);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .attorney-card:hover { border-color: rgba(184,146,42,0.35); }
+  .attorney-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--gold);
+    transition: height 0.4s ease;
+  }
+  .attorney-card:hover::before { height: 100%; }
+  .attorney-initial {
+    width: 64px; height: 64px; background: var(--navy-light);
+    border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center;
+    font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--gold);
+    margin-bottom: 1.4rem;
+  }
+  .attorney-name { font-family: var(--serif); font-size: 1.5rem; font-weight: 700; color: var(--white); margin-bottom: 0.2rem; }
+  .attorney-title { font-size: 0.7rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+  .attorney-bio { font-size: 0.83rem; font-weight: 300; line-height: 1.8; color: var(--slate); }
+  .attorney-creds {
+    margin-top: 1.4rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex; flex-direction: column; gap: 0.4rem;
+  }
+  .cred { font-size: 0.75rem; color: var(--slate); display: flex; gap: 0.6rem; align-items: flex-start; }
+  .cred::before { content: '—'; color: var(--gold); flex-shrink: 0; }
+
+  /* ── WHY US ── */
+  #why { background: var(--navy-mid); }
+  .why-inner { max-width: 1200px; margin: 0 auto; }
+  .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-top: 3.5rem; }
+  .why-card {
+    padding: 2rem;
+    border-bottom: 2px solid rgba(184,146,42,0.2);
+    transition: border-color 0.3s;
+  }
+  .why-card:hover { border-color: var(--gold); }
+  .why-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+  .why-card h3 { font-family: var(--serif); font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.6rem; }
+  .why-card p { font-size: 0.8rem; font-weight: 300; line-height: 1.7; color: var(--slate); }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--navy);
+    position: relative; overflow: hidden;
+  }
+  #contact::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 60% 50% at 80% 50%, rgba(184,146,42,0.07), transparent);
+    pointer-events: none;
+  }
+  .contact-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start; }
+  .contact-left h2 { margin-bottom: 1rem; }
+  .contact-left p { font-size: 0.9rem; font-weight: 300; line-height: 1.85; color: var(--slate); margin-bottom: 2.5rem; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.4rem;
+  }
+  .contact-icon { color: var(--gold); font-size: 1rem; margin-top: 0.15rem; flex-shrink: 0; }
+  .contact-detail-text { font-size: 0.85rem; font-weight: 400; color: var(--offwhite); line-height: 1.6; }
+  .contact-detail-text span { display: block; font-size: 0.7rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.2rem; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  label { display: block; font-size: 0.68rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--slate); margin-bottom: 0.4rem; }
+  input, textarea, select {
+    width: 100%; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    color: var(--offwhite); padding: 0.8rem 1rem; font-family: var(--sans); font-size: 0.85rem; font-weight: 300;
+    outline: none; transition: border-color 0.2s;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+  input::placeholder, textarea::placeholder { color: rgba(143,163,184,0.5); }
+  textarea { resize: vertical; min-height: 120px; }
+  select option { background: var(--navy-mid); }
+  .form-submit { align-self: flex-start; }
+  .disclaimer { font-size: 0.7rem; color: var(--slate); line-height: 1.6; margin-top: 0.8rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #080f18;
+    padding: 2.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(184,146,42,0.12);
+  }
+  .footer-copy { font-size: 0.72rem; color: var(--slate); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-size: 0.72rem; color: var(--slate); text-decoration: none; letter-spacing: 0.1em; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-content { padding: 8rem 1.5rem 3rem; }
+    .hero-stats { padding: 2rem 1.5rem 4rem; flex-direction: row; flex-wrap: wrap; }
+    .stat-card { flex: 1; min-width: 140px; }
+    .about-grid, .sa-grid, .contact-grid, .practice-header { grid-template-columns: 1fr; gap: 2.5rem; }
+    .practice-grid { grid-template-columns: 1fr 1fr; }
+    .attorneys-grid { grid-template-columns: 1fr; }
+    .why-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-monogram">KH</div>
+    <div class="nav-name">Kaeser Hull, LLP<span>Attorneys at Law</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#practice">Practice</a></li>
+    <li><a href="#service-areas">Service Areas</a></li>
+    <li><a href="#attorneys">Attorneys</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get in Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-overlay"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Workers' Compensation Defense · Sacramento, CA</div>
+    <h1>Aggressive Defense.<br><em>Exceptional</em> Results.</h1>
+    <p class="hero-sub">
+      Kaeser Hull, LLP is a Sacramento-based litigation firm specializing in workers' compensation defense throughout Northern California. We combine three decades of certified expertise with a relentless commitment to protecting your organization.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Schedule a Consultation</a>
+      <a href="#practice" class="btn-outline">Our Practice Areas</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-card">
+      <div class="stat-number">30+</div>
+      <div class="stat-label">Combined Years of Experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">2</div>
+      <div class="stat-label">State Bar Certified Legal Specialists</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Northern California WCAB Locations</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">Scroll</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-left reveal">
+      <div class="section-eyebrow">About the Firm</div>
+      <h2>Defense Counsel<br>You Can Count On</h2>
+      <p>
+        Kaeser Hull, LLP is a Sacramento-based law firm specializing exclusively in <strong>Workers' Compensation defense litigation</strong>. Our client base spans insurance companies, third-party administrators, private employers, public entities, school districts, and health care organizations across Northern California.
+      </p>
+      <p>
+        We appear before the Workers' Compensation Appeals Boards in <strong>San Francisco, Oakland, Sacramento, Lodi, Redding, and Santa Rosa</strong>, as well as smaller Boards throughout Northern California. We also hold deep expertise defending claims alleging <strong>Serious and Willful Misconduct violations</strong> and violations of <strong>Labor Code Section 132(a)</strong>.
+      </p>
+      <p>
+        With Workers' Compensation law in constant flux, we go beyond aggressive representation — we <strong>educate our clients</strong> through seminars, one-on-one file reviews, and proactive updates to keep your organization ahead of regulatory changes.
+      </p>
+      <div class="cert-badge">
+        <div class="cert-icon">⚖️</div>
+        <div class="cert-text">
+          <strong>State Bar Certified Legal Specialists</strong>
+          Both attorneys are Certified by the State Bar of California Board of Legal Specialization in Workers' Compensation Law — among the highest credentials available in the field.
+        </div>
+      </div>
+    </div>
+
+    <div class="pillars reveal reveal-delay-1">
+      <div class="pillar">
+        <div class="pillar-num">01</div>
+        <h3>Aggressive Representation</h3>
+        <p>We vigorously defend our clients' positions before the Appeals Board, developing individualized case management strategies to resolve matters efficiently and cost-effectively.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">02</div>
+        <h3>Client Education</h3>
+        <p>We keep clients informed through seminars, one-on-one file reviews, and strategic briefings on emerging legal trends — so you're never caught off guard.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">03</div>
+        <h3>Technology-Enabled Service</h3>
+        <p>Our attorneys have electronic and remote access to files, contacts, research, and calendars — ensuring we remain fully accessible and responsive at all times.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-num">04</div>
+        <h3>Personal Attention</h3>
+        <p>Each case is handled individually. We look at the specific facts and circumstances to resolve issues in your best interest — without protracted litigation or unnecessary costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREAS -->
+<section id="practice">
+  <div class="practice-inner">
+    <div class="practice-header reveal">
+      <div>
+        <div class="section-eyebrow">Practice Areas</div>
+        <h2>What We <em>Do</em></h2>
+      </div>
+      <p class="practice-intro">
+        We focus exclusively on workers' compensation defense, bringing specialized depth that general practice firms simply cannot match. Our concentrated expertise means better outcomes and a legal team that truly understands the landscape.
+      </p>
+    </div>
+
+    <div class="practice-grid">
+      <div class="practice-item reveal">
+        <div class="practice-icon">🏛️</div>
+        <h3>Workers' Comp Defense Litigation</h3>
+        <p>Comprehensive defense before the Workers' Compensation Appeals Board across all Northern California jurisdictions. We aggressively defend claims at every stage of litigation.</p>
+      </div>
+      <div class="practice-item reveal reveal-delay-1">
+        <div class="practice-icon">⚠️</div>
+        <h3>Serious & Willful Misconduct</h3>
+        <p>Defense of claims alleging employer Serious and Willful Misconduct violations — some of the most consequential and costly claims an employer can face.</p>
+      </div>
+      <div class="practice-item reveal reveal-delay-2">
+        <div class="practice-icon">📋</div>
+        <h3>Labor Code § 132(a) Defense</h3>
+        <p>Protection against discriminatory discharge claims filed under Labor Code Section 132(a) — a nuanced area requiring seasoned, specialized counsel.</p>
+      </div>
+      <div class="practice-item reveal reveal-delay-3">
+        <div class="practice-icon">🏢</div>
+        <h3>Public Entity Representation</h3>
+        <p>Dedicated representation for cities, counties, school districts, and other public entities navigating the unique demands of public-sector workers' compensation.</p>
+      </div>
+      <div class="practice-item reveal reveal-delay-1">
+        <div class="practice-icon">🏥</div>
+        <h3>Health Care Organizations</h3>
+        <p>Specialized defense for hospitals, clinics, and health care employers facing high-frequency or complex workers' compensation claims.</p>
+      </div>
+      <div class="practice-item reveal reveal-delay-2">
+        <div class="practice-icon">📚</div>
+        <h3>Compliance & Education</h3>
+        <p>Proactive seminars, file reviews, and compliance training to help employers stay ahead of an ever-changing regulatory environment and reduce claim exposure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE AREAS -->
+<section id="service-areas">
+  <div class="sa-inner">
+    <div class="sa-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Service Areas</div>
+        <h2>Northern California<br><em>Coverage</em></h2>
+        <div class="sa-locations">
+          <div class="sa-location"><div class="sa-dot"></div>Sacramento</div>
+          <div class="sa-location"><div class="sa-dot"></div>San Francisco</div>
+          <div class="sa-location"><div class="sa-dot"></div>Oakland</div>
+          <div class="sa-location"><div class="sa-dot"></div>Lodi</div>
+          <div class="sa-location"><div class="sa-dot"></div>Redding</div>
+          <div class="sa-location"><div class="sa-dot"></div>Santa Rosa</div>
+        </div>
+      </div>
+
+      <div class="sa-right reveal reveal-delay-1">
+        <p>
+          Headquartered in Sacramento, Kaeser Hull, LLP provides comprehensive defense representation before the Workers' Compensation Appeals Board at all major Northern California venues, as well as the many smaller district offices throughout the region.
+        </p>
+        <p>
+          Our attorneys maintain active calendars at multiple boards simultaneously, ensuring your cases receive prompt, consistent attention regardless of where they are filed.
+        </p>
+
+        <div class="clients-title">We Serve</div>
+        <div class="client-tags">
+          <div class="client-tag">Insurance Companies</div>
+          <div class="client-tag">Third-Party Administrators</div>
+          <div class="client-tag">Private Employers</div>
+          <div class="client-tag">Public Entities</div>
+          <div class="client-tag">School Districts</div>
+          <div class="client-tag">Health Care Organizations</div>
+          <div class="client-tag">Cities & Counties</div>
+          <div class="client-tag">Self-Insured Employers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ATTORNEYS -->
+<section id="attorneys">
+  <div class="attorneys-inner">
+    <div class="attorneys-header reveal">
+      <div class="section-eyebrow">Our Attorneys</div>
+      <h2>Seasoned <em>Specialists</em></h2>
+    </div>
+
+    <div class="attorneys-grid">
+      <div class="attorney-card reveal">
+        <div class="attorney-initial">CK</div>
+        <div class="attorney-name">Carin Kaeser</div>
+        <div class="attorney-title">Principal · Certified Specialist</div>
+        <div class="attorney-bio">
+          Carin is a principal of Kaeser Hull, LLP and a Certified Specialist in Workers' Compensation Law by the State Bar of California Board of Legal Specialization. She brings decades of focused defense litigation experience, appearing regularly before WCAB venues throughout Northern California.
+        </div>
+        <div class="attorney-creds">
+          <div class="cred">Certified Specialist, Workers' Compensation Law — State Bar of California</div>
+          <div class="cred">J.D., McGeorge School of Law, University of the Pacific</div>
+          <div class="cred">B.A., University of Southern California</div>
+          <div class="cred">Faculty Lecturer — Lorman Education Services, NBI, Council on Education in Management</div>
+          <div class="cred">Admitted: California State Bar; U.S. District Court, Eastern District of California</div>
+        </div>
+      </div>
+
+      <div class="attorney-card reveal reveal-delay-1">
+        <div class="attorney-initial">KH</div>
+        <div class="attorney-name">Kelly Hull</div>
+        <div class="attorney-title">Principal · Certified Specialist</div>
+        <div class="attorney-bio">
+          Kelly is a principal of Kaeser Hull, LLP and a Certified Specialist in Workers' Compensation Law by the State Bar of California Board of Legal Specialization. A Super Lawyers selectee, she is widely recognized for her command of complex defense matters and her strategic approach to litigation.
+        </div>
+        <div class="attorney-creds">
+          <div class="cred">Certified Specialist, Workers' Compensation Law — State Bar of California</div>
+          <div class="cred">J.D., McGeorge School of Law, University of the Pacific</div>
+          <div class="cred">Selected to Super Lawyers — Workers' Compensation Defense</div>
+          <div class="cred">Faculty Lecturer — Lorman Education Services, NBI, Council on Education in Management</div>
+          <div class="cred">Admitted: California State Bar; U.S. District Court, Eastern District of California</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Why Kaeser Hull</div>
+      <h2>The Kaeser Hull <em>Difference</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-icon">🎯</div>
+        <h3>Exclusive Focus</h3>
+        <p>Workers' compensation defense is all we do. That singular focus translates to deeper expertise and better outcomes for our clients.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-icon">📱</div>
+        <h3>Always Accessible</h3>
+        <p>Remote file access, electronic calendars, and direct cell phone availability mean you're never waiting for critical answers.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-icon">💡</div>
+        <h3>Proactive Counsel</h3>
+        <p>We don't just react — we educate. Seminars, briefings, and file reviews help your team prevent claims before they arise.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-icon">💼</div>
+        <h3>Cost-Conscious Defense</h3>
+        <p>We look at every case individually to pursue the most efficient resolution — avoiding protracted litigation and unnecessary legal expense.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-eyebrow">Contact</div>
+        <h2>Let's Discuss<br><em>Your Needs</em></h2>
+        <p>
+          Contact us to learn how Kaeser Hull, LLP can help streamline your workers' compensation caseload. We welcome inquiries from insurance companies, employers, and administrators throughout Northern California.
+        </p>
+
+        <div class="contact-detail">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail-text">
+            <span>Office</span>
+            965 University Avenue, Suite 200<br>Sacramento, CA 95825
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail-text">
+            <span>Phone</span>
+            <a href="tel:9166408118" style="color: var(--offwhite); text-decoration: none;">916-640-8118</a>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">📠</div>
+          <div class="contact-detail-text">
+            <span>Fax</span>
+            916-640-8117
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="contact-icon">✉️</div>
+          <div class="contact-detail-text">
+            <span>Email</span>
+            <a href="mailto:kelly@kaeserhull.com" style="color: var(--gold-light); text-decoration: none;">kelly@kaeserhull.com</a><br>
+            <a href="mailto:carin@kaeserhull.com" style="color: var(--gold-light); text-decoration: none;">carin@kaeserhull.com</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal reveal-delay-1">
+        <form class="contact-form" onsubmit="handleSubmit(event)">
+          <div class="form-row">
+            <div>
+              <label for="fname">First Name</label>
+              <input type="text" id="fname" name="fname" placeholder="Jane">
+            </div>
+            <div>
+              <label for="lname">Last Name</label>
+              <input type="text" id="lname" name="lname" placeholder="Smith">
+            </div>
+          </div>
+          <div>
+            <label for="org">Organization</label>
+            <input type="text" id="org" name="org" placeholder="Company or Agency Name">
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="jane@company.com">
+            </div>
+            <div>
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" placeholder="916-000-0000">
+            </div>
+          </div>
+          <div>
+            <label for="matter">Nature of Matter</label>
+            <select id="matter" name="matter">
+              <option value="" disabled selected>Select one...</option>
+              <option>Workers' Compensation Defense</option>
+              <option>Serious &amp; Willful Misconduct</option>
+              <option>Labor Code § 132(a) Defense</option>
+              <option>Compliance Training / Seminars</option>
+              <option>File Review</option>
+              <option>Other / General Inquiry</option>
+            </select>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Briefly describe your matter or question..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Send Message</button>
+          <p class="disclaimer">Submitting this form does not create an attorney-client relationship. Please do not include confidential information in your initial inquiry.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-copy">© 2025 Kaeser Hull, LLP · All Rights Reserved · Sacramento, CA</div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#practice">Practice Areas</a>
+    <a href="#service-areas">Service Areas</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Nav shrink on scroll
+const nav = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  nav.style.padding = window.scrollY > 60 ? '0.8rem 4rem' : '1.2rem 4rem';
+});
+
+// Form handler (demo)
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button[type="submit"]');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#2a6e3e';
+  btn.style.color = '#fff';
+  btn.disabled = true;
+}
+</script>
+</body>
+</html>
